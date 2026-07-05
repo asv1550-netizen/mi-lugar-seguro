@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi Lugar Seguro — Inicia sesión o regístrate</title>
+<link rel="icon" type="image/png" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/estilo.css" />
+</head>
+<body class="pagina-acceso">
+
+  <svg class="fondo-lazo" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M120 260 C 220 120, 380 120, 400 280 C 420 120, 580 120, 680 260 C 760 380, 700 520, 560 520 C 470 520, 420 460, 400 400 C 380 460, 330 520, 240 520 C 100 520, 40 380, 120 260 Z"
+      fill="none" stroke="#2f6fb0" stroke-width="2" opacity="0.12" />
+    <path d="M120 260 C 220 120, 380 120, 400 280 C 420 120, 580 120, 680 260 C 760 380, 700 520, 560 520 C 470 520, 420 460, 400 400 C 380 460, 330 520, 240 520 C 100 520, 40 380, 120 260 Z"
+      fill="none" stroke="#c8394a" stroke-width="1.4" opacity="0.10" transform="translate(30 40) scale(0.9)" />
+  </svg>
+
+  <main class="contenedor-acceso">
+    <section class="panel-marca">
+      <img src="/img/logo.png" alt="Logo de Mi Lugar Seguro" class="logo-respirando" />
+      <h1>Mi Lugar Seguro</h1>
+      <p class="eslogan">Un espacio anónimo para hablar de lo que te pesa, sin miedo a ser juzgado.</p>
+
+      <ul class="lista-valores">
+        <li>
+          <span class="icono">🤍</span>
+          <div>
+            Comparte de forma anónima
+            <small>Nadie ve tu correo ni tu identidad real.</small>
+          </div>
+        </li>
+        <li>
+          <span class="icono">🩺</span>
+          <div>
+            Acompañamiento profesional
+            <small>Psicólogos verificados responden con su nombre.</small>
+          </div>
+        </li>
+        <li>
+          <span class="icono">🛡️</span>
+          <div>
+            Comunidad cuidada
+            <small>Un equipo de moderación vela por un espacio respetuoso.</small>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel-formulario">
+      <div class="tarjeta">
+        <div class="pestanas">
+          <button type="button" data-pestana="login" class="activa">Iniciar sesión</button>
+          <button type="button" data-pestana="registro">Registrarme</button>
+        </div>
+
+        <!-- ============ FORMULARIO DE INICIO DE SESIÓN ============ -->
+        <form id="form-login" class="formulario">
+          <div class="campo">
+            <label for="login-email">Correo electrónico</label>
+            <input type="email" id="login-email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+          </div>
+          <div class="campo">
+            <label for="login-password">Contraseña</label>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="boton boton-primario">Entrar a mi lugar seguro</button>
+          <div id="login-mensaje"></div>
+        </form>
+
+        <!-- ============ FORMULARIO DE REGISTRO ============ -->
+        <form id="form-registro" class="formulario oculto">
+          <div class="campo">
+            <label>¿Cómo quieres participar?</label>
+            <div class="selector-rol">
+              <label class="tarjeta-rol">
+                <input type="radio" name="rol" value="anonimo" checked />
+                <span class="icono-rol">🎭</span>
+                <span class="etiqueta">Anónimo</span>
+                <small>Publica sin mostrar tu identidad</small>
+              </label>
+              <label class="tarjeta-rol">
+                <input type="radio" name="rol" value="psicologo" />
+                <span class="icono-rol">🩺</span>
+                <span class="etiqueta">Psicólogo/a</span>
+                <small>Participa con tu nombre profesional</small>
+              </label>
+              <label class="tarjeta-rol tarjeta-rol--moderador">
+                <input type="radio" name="rol" value="moderador" />
+                <span class="icono-rol">🛡️</span>
+                <span class="etiqueta">Moderador/a</span>
+                <small>Equipo administrador del sitio</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="campo oculto" id="campo-nombre-usuario">
+            <label for="registro-nombre">Nombre que verán los demás</label>
+            <input type="text" id="registro-nombre" placeholder="Ej. Dra. Ana Torres" />
+          </div>
+
+          <div class="campo">
+            <label for="registro-email">Correo electrónico</label>
+            <input type="email" id="registro-email" required autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+          </div>
+          <div class="campo">
+            <label for="registro-password">Contraseña</label>
+            <input type="password" id="registro-password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+          </div>
+          <div class="campo">
+            <label for="registro-password2">Confirmar contraseña</label>
+            <input type="password" id="registro-password2" required minlength="6" autocomplete="new-password" placeholder="Repite tu contraseña" />
+          </div>
+
+          <button type="submit" class="boton boton-primario">Crear mi cuenta</button>
+          <div id="registro-mensaje"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/sesion.js"></script>
+</body>
+</html>

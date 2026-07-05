@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi Lugar Seguro — Muro</title>
+<link rel="icon" type="image/png" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/estilo.css" />
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="marca">
+      <img src="/img/logo.png" alt="Mi Lugar Seguro" />
+      <span>Mi Lugar Seguro</span>
+    </div>
+    <div class="info-sesion">
+      <span id="chip-rol"></span>
+      <span class="nombre-publico" id="nombre-publico"></span>
+      <button class="boton boton-secundario boton-pequeno" id="boton-salir">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor-muro">
+    <div class="banner-sancion oculto" id="banner-sancion">
+      <strong>Tu cuenta está sancionada</strong>
+      <span id="motivo-sancion"></span> — mientras dure la sanción no puedes publicar, comentar ni reaccionar.
+    </div>
+
+    <section class="tarjeta compositor">
+      <h2>¿Qué tienes en mente hoy?</h2>
+      <form id="form-publicar" class="formulario">
+        <div class="campo">
+          <label for="publicar-tema">Tema</label>
+          <select id="publicar-tema">
+            <option>Ansiedad</option>
+            <option>Depresión</option>
+            <option>Duelo</option>
+            <option>Relaciones</option>
+            <option>Autoestima</option>
+            <option>Familia</option>
+            <option>Estrés académico o laboral</option>
+            <option selected>Otro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="publicar-contenido">Cuéntanos qué te pasa, aquí nadie te va a juzgar</label>
+          <textarea id="publicar-contenido" required maxlength="2000" placeholder="Escribe con confianza..."></textarea>
+        </div>
+        <button type="submit" class="boton boton-primario">Publicar</button>
+        <div id="publicar-mensaje"></div>
+      </form>
+    </section>
+
+    <div class="pestanas-muro">
+      <button data-vista="otras" class="activa">Publicaciones de la comunidad</button>
+      <button data-vista="mias">Mis publicaciones</button>
+    </div>
+
+    <section id="vista-otras" class="lista-publicaciones"></section>
+    <section id="vista-mias" class="lista-publicaciones oculto"></section>
+  </main>
+
+  <template id="plantilla-publicacion">
+    <article class="tarjeta-publicacion">
+      <div class="cabecera-publicacion">
+        <div class="info-autor">
+          <span class="chip-rol"></span>
+          <span class="nombre-autor"></span>
+          <span class="chip-tema"></span>
+        </div>
+        <span class="fecha"></span>
+      </div>
+      <div class="contenido-publicacion"></div>
+      <div class="barra-acciones">
+        <div class="grupo-reacciones"></div>
+        <div style="display:flex; gap:0.5em;">
+          <button class="boton-texto boton-ver-comentarios">💬 Comentarios (<span class="contador-comentarios">0</span>)</button>
+          <button class="boton boton-peligro boton-pequeno boton-eliminar-publicacion oculto">Eliminar publicación</button>
+        </div>
+      </div>
+      <div class="bloque-comentarios oculto">
+        <div class="lista-comentarios"></div>
+        <form class="form-comentario">
+          <textarea placeholder="Escribe un comentario de apoyo..." required maxlength="1000"></textarea>
+          <button type="submit" class="boton boton-primario boton-pequeno">Enviar</button>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/muro.js"></script>
+</body>
+</html>

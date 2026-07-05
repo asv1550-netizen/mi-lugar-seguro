@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi Lugar Seguro — Panel de moderación</title>
+<link rel="icon" type="image/png" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/estilo.css" />
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="marca">
+      <img src="/img/logo.png" alt="Mi Lugar Seguro" />
+      <span>Mi Lugar Seguro <span class="etiqueta-moderador">Moderación</span></span>
+    </div>
+    <div class="info-sesion">
+      <span class="nombre-publico" id="nombre-publico"></span>
+      <button class="boton boton-secundario boton-pequeno" id="boton-salir">Salir</button>
+    </div>
+  </header>
+
+  <main class="contenedor-panel">
+    <div class="resumen-panel">
+      <div class="tarjeta-resumen">
+        <div class="numero" id="numero-usuarios">—</div>
+        <div class="etiqueta">Usuarios registrados</div>
+      </div>
+      <div class="tarjeta-resumen">
+        <div class="numero" id="numero-publicaciones">—</div>
+        <div class="etiqueta">Publicaciones totales</div>
+      </div>
+      <div class="tarjeta-resumen acento-rojo">
+        <div class="numero" id="numero-sancionados">—</div>
+        <div class="etiqueta">Usuarios sancionados</div>
+      </div>
+    </div>
+
+    <div class="pestanas-panel">
+      <button data-vista="usuarios" class="activa">Usuarios</button>
+      <button data-vista="publicaciones">Publicaciones</button>
+      <button data-vista="comentarios">Comentarios</button>
+    </div>
+
+    <section id="vista-usuarios">
+      <table class="tabla-panel">
+        <thead>
+          <tr>
+            <th>Nombre público</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-usuarios"></tbody>
+      </table>
+    </section>
+
+    <section id="vista-publicaciones" class="oculto">
+      <table class="tabla-panel">
+        <thead>
+          <tr>
+            <th>Autor</th>
+            <th>Tema</th>
+            <th>Contenido</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-publicaciones"></tbody>
+      </table>
+    </section>
+
+    <section id="vista-comentarios" class="oculto">
+      <table class="tabla-panel">
+        <thead>
+          <tr>
+            <th>Autor</th>
+            <th>Comentario</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-comentarios"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/panel-moderador.js"></script>
+</body>
+</html>
